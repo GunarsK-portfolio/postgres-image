@@ -1,6 +1,6 @@
 # PostgreSQL Image with Extensions
 
-![Build](https://github.com/GunarsK-portfolio/postgres-image/workflows/Build%20and%20Publish%20Docker%20Image/badge.svg)
+![Build](https://github.com/GunarsK-portfolio/postgres-image/actions/workflows/build.yml/badge.svg)
 
 Custom PostgreSQL 18 Docker image with pre-installed extensions for the portfolio project.
 
@@ -12,7 +12,7 @@ Custom PostgreSQL 18 Docker image with pre-installed extensions for the portfoli
 
 ## Automatic Extension Initialization
 
-This image includes an `init-extensions.sql` script in `/docker-entrypoint-initdb.d/` that automatically creates the extensions when the container starts for the first time. This means:
+This image includes a `00-init-extensions.sql` script in `/docker-entrypoint-initdb.d/` that automatically creates the extensions when the container starts for the first time. This means:
 
 - ✅ Extensions are ready to use immediately
 - ✅ No manual `CREATE EXTENSION` commands needed in most cases
@@ -67,21 +67,11 @@ Extensions are created automatically on first startup. You can verify they're av
 docker exec -it postgres psql -U postgres -d portfolio -c "\dx"
 ```
 
-Expected output:
-```
-                                      List of installed extensions
-      Name       | Version |   Schema   |                        Description
------------------+---------+------------+-----------------------------------------------------------
- pg_cron         | 1.6     | public     | Job scheduler for PostgreSQL
- pg_partman      | 5.3.0   | partman    | Extension to manage partitioned tables by time or ID
- pg_stat_statements | 1.10  | public     | track planning and execution statistics of all SQL
-```
-
 ## Available Tags
 
-- `latest` - Latest build from main branch
-- `v1`, `v1.0`, `v1.0.0` - Semantic version tags
-- `main` - Latest commit on main branch
+- `latest` - Latest build from the `develop` branch
+- `develop`, `main` - Latest build of each branch
+- `1`, `1.0`, `1.0.0` - Semantic versions from `v*` git tags
 
 ## Building Locally
 
@@ -118,11 +108,7 @@ SELECT partman.create_parent(
 
 ## CI/CD
 
-This image is automatically built and published to GitHub Container Registry when:
-
-- Code is pushed to the `main` branch
-- A version tag (e.g., `v1.0.0`) is created
-- A pull request is opened (build only, not published)
+`build.yml` runs on pushes to `main` and `develop`, version tags (e.g., `v1.0.0`) and pull requests. It runs the repo checks in `ci.yml`, builds the image, scans it with Trivy, and pushes that scanned image to GitHub Container Registry. Pull requests push nothing; they start the image and check the extensions exist instead.
 
 ## Base Image
 

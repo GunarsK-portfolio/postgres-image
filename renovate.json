@@ -2,14 +2,14 @@
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "extends": [
     "config:recommended",
-    ":dependencyDashboard",
     ":semanticCommits",
-    ":separateMajorReleases",
-    ":combinePatchMinorReleases",
-    ":label(postgres-image)"
+    ":label(postgres-image)",
+    "helpers:pinGitHubActionDigests",
+    "docker:pinDigests"
   ],
   "timezone": "Europe/Riga",
   "schedule": ["every weekend"],
+  "minimumReleaseAge": "7 days",
   "packageRules": [
     {
       "matchManagers": ["dockerfile"],
@@ -29,17 +29,20 @@
       "labels": ["docker", "postgres", "manual-review"]
     },
     {
-      "matchDatasources": ["github-tags"],
-      "matchPackageNames": ["pgpartman/pg_partman", "citusdata/pg_cron"],
-      "groupName": "PostgreSQL Extensions",
-      "automerge": false,
-      "labels": ["postgres-extensions", "manual-review"]
-    },
-    {
       "matchManagers": ["github-actions"],
       "groupName": "GitHub Actions",
       "automerge": true,
       "labels": ["ci"]
+    },
+    {
+      "description": "PostgreSQL stays on 18, the RDS version prod targets",
+      "matchPackageNames": ["postgres"],
+      "allowedVersions": "<19"
+    },
+    {
+      "description": "Our own workflows skip the release-age wait",
+      "matchPackageNames": ["GunarsK-portfolio/workflows"],
+      "minimumReleaseAge": null
     }
   ],
   "prHourlyLimit": 5,

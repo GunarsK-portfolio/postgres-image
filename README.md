@@ -71,7 +71,8 @@ docker exec -it postgres psql -U postgres -d portfolio -c "\dx"
 
 - `latest` - Latest build from the `develop` branch
 - `develop`, `main` - Latest build of each branch
-- `1`, `1.0`, `1.0.0` - Semantic versions from `v*` git tags
+- `1`, `1.0`, `1.0.0` - Semantic versions from `v*` git tags, for `linux/amd64` and `linux/arm64`
+- `1.0.0-amd64`, `1.0.0-arm64` - One platform of a semantic version
 
 ## Building Locally
 
@@ -108,7 +109,7 @@ SELECT partman.create_parent(
 
 ## CI/CD
 
-`build.yml` runs on pushes to `main` and `develop`, version tags (e.g., `v1.0.0`) and pull requests. It runs the repo checks in `ci.yml`, builds the image, scans it with Trivy, and pushes that scanned image to GitHub Container Registry. Pull requests push nothing; they start the image and check the extensions exist instead.
+`build.yml` runs on pushes to `main` and `develop`, version tags (e.g., `v1.0.0`) and pull requests. It runs the repo checks in `ci.yml`, builds the image, scans it with Trivy, and pushes that scanned image to GitHub Container Registry. Version tags build each platform on its own native runner and push both scanned images before the version tags go over them. Pull requests push nothing; they start the image and check the extensions exist instead.
 
 ## Base Image
 

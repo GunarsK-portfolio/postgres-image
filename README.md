@@ -6,8 +6,8 @@ Custom PostgreSQL 18 Docker image with pre-installed extensions for the portfoli
 
 ## Included Extensions
 
-- **pg_cron v1.6.7** - PostgreSQL job scheduler for running periodic tasks
-- **pg_partman v5.3.0** - Partition management extension for automated table partitioning
+- **pg_cron v1.6.8** - PostgreSQL job scheduler for running periodic tasks
+- **pg_partman v5.5.1** - Partition management extension for automated table partitioning
 - **pg_stat_statements** - Query performance monitoring (included in base postgres:18)
 
 ## Automatic Extension Initialization

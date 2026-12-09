@@ -12,6 +12,11 @@ on:
 permissions:
   contents: read
 
+# A moved tag's runs queue, so merge never pairs one run's platform image with another's
+concurrency:
+  group: ${{ github.ref_type == 'tag' && format('release-{0}', github.ref_name) || format('run-{0}', github.run_id) }}
+  cancel-in-progress: false
+
 env:
   REGISTRY: ghcr.io
 

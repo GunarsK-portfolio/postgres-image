@@ -1,9 +1,9 @@
 # Build gosu with a current Go toolchain; Alpine's `go` package lags behind
 # and carries Go stdlib CVEs, so build it here instead of via apk's go.
-FROM golang:1.27.4-alpine@sha256:70bd7ddea8b6cbe5d6943cde279d6b67feb10cc924fb9100d1d8757c1575b280 AS gosu-builder
-RUN CGO_ENABLED=0 GOBIN=/usr/local/bin go install -ldflags="-s -w" github.com/tianon/gosu@1.19
+FROM golang:1.27.5-alpine@sha256:373193bcdbf03ded14f4fce730caddd5fd877bebf719d7829c50a75589e45c8d AS gosu-builder
+RUN CGO_ENABLED=0 GOBIN=/usr/local/bin go install -ldflags="-s -w" github.com/tianon/gosu@1.20
 
-FROM postgres:18-alpine@sha256:0115267ab5a509022df9319c77be365cef335adb71556c75f60f5360ee247e71
+FROM postgres:18-alpine@sha256:4239b4eefbca93fc6c8acc998198c6fdccfdf74d1c05f4aebf882998bdc01411
 
 # Security update - CACHE_BUST is set by CI to force a fresh apk upgrade
 ARG CACHE_BUST
@@ -22,17 +22,17 @@ RUN apk add --no-cache --virtual .build-deps \
         git \
         build-base \
         postgresql-dev \
-        clang21 \
-        llvm21 \
+        clang22 \
+        llvm22 \
     && cd /tmp \
-    # Install pg_partman v5.3.0
-    && git clone --branch v5.3.0 --depth 1 https://github.com/pgpartman/pg_partman.git \
+    # Install pg_partman v5.5.1
+    && git clone --branch v5.5.1 --depth 1 https://github.com/pgpartman/pg_partman.git \
     && cd pg_partman \
     && make \
     && make install \
     && cd /tmp \
-    # Install pg_cron v1.6.7 for scheduled jobs
-    && git clone --branch v1.6.7 --depth 1 https://github.com/citusdata/pg_cron.git \
+    # Install pg_cron v1.6.8 for scheduled jobs
+    && git clone --branch v1.6.8 --depth 1 https://github.com/citusdata/pg_cron.git \
     && cd pg_cron \
     && make \
     && make install \
